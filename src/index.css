@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 190 30% 96%;
+    --foreground: 220 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 185 70% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 190 25% 94%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 190 20% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 185 60% 92%;
+    --accent-foreground: 185 70% 35%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 190 20% 88%;
+    --input: 190 20% 88%;
+    --ring: 185 70% 45%;
+
+    --radius: 0.75rem;
+
+    
+    --medical-gradient-start: 185 75% 50%;
+    --medical-gradient-end: 170 70% 45%;
+    --success: 150 60% 45%;
+    --warning: 45 95% 55%;
+    --priority-normal: 150 60% 45%;
+    --priority-urgent: 45 95% 55%;
+    --priority-emergency: 0 70% 55%;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 190 20% 95%;
+
+    --card: 220 25% 14%;
+    --card-foreground: 190 20% 95%;
+
+    --popover: 220 25% 14%;
+    --popover-foreground: 190 20% 95%;
+
+    --primary: 185 70% 50%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 190 20% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 190 15% 60%;
+
+    --accent: 185 40% 20%;
+    --accent-foreground: 185 70% 60%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 185 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .card-medical {
+    @apply bg-card rounded-2xl shadow-sm border border-border/50;
+  }
+
+  .input-medical {
+    @apply w-full px-4 py-3 bg-secondary rounded-xl border-0 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--medical-gradient-start)), hsl(var(--medical-gradient-end)));
+  }
+
+  .badge-normal {
+    @apply bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-urgent {
+    @apply bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-waiting {
+    @apply bg-yellow-50 text-yellow-600 px-3 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5;
+  }
+
+  .badge-active {
+    @apply bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .stat-card {
+    @apply bg-card rounded-2xl p-6 border border-border/50 relative overflow-hidden;
+  }
+
+  .stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
